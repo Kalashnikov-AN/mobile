@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-// ============================================================
-//  СОСТОЯНИЯ КУБИТА
-// ============================================================
 
 /// Базовый абстрактный класс для всех состояний калькулятора.
 abstract class CalculatorState {}
@@ -41,9 +38,6 @@ class CalculatorResultState extends CalculatorState {
   });
 }
 
-// ============================================================
-//  КУБИТ
-// ============================================================
 
 /// Кубит калькулятора простых процентов.
 /// Хранит всю бизнес-логику и расчёты, отделяя их от UI.
@@ -85,9 +79,6 @@ class CalculatorCubit extends Cubit<CalculatorState> {
   }
 }
 
-// ============================================================
-//  ТОЧКА ВХОДА
-// ============================================================
 
 void main() {
   runApp(const MyApp());
@@ -113,9 +104,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// ============================================================
-//  ЕДИНСТВЕННАЯ СТРАНИЦА — меняет UI через состояния кубита
-// ============================================================
 
 class CalculatorPage extends StatelessWidget {
   const CalculatorPage({super.key});
@@ -136,9 +124,6 @@ class CalculatorPage extends StatelessWidget {
   }
 }
 
-// ============================================================
-//  ВИД: Форма ввода данных
-// ============================================================
 
 class _InputView extends StatefulWidget {
   final CalculatorInputState state;
@@ -182,7 +167,7 @@ class _InputViewState extends State<_InputView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Иванов И. И.'), // ← Укажите своё ФИО
+        title: const Text('Калашников А.Н.'),
         centerTitle: true,
         backgroundColor: Colors.blueAccent,
         foregroundColor: Colors.white,
@@ -194,7 +179,7 @@ class _InputViewState extends State<_InputView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // --- Поле 1: Исходный капитал ---
+              //  Поле 1: Исходный капитал 
               TextFormField(
                 controller: capitalController,
                 decoration: const InputDecoration(
@@ -217,7 +202,7 @@ class _InputViewState extends State<_InputView> {
               ),
               const SizedBox(height: 20),
 
-              // --- Поле 2: Срок ---
+              //  Поле 2: Срок 
               TextFormField(
                 controller: termController,
                 decoration: const InputDecoration(
@@ -240,7 +225,7 @@ class _InputViewState extends State<_InputView> {
               ),
               const SizedBox(height: 20),
 
-              // --- Поле 3: Ставка ---
+              //  Поле 3: Ставка 
               TextFormField(
                 controller: rateController,
                 decoration: const InputDecoration(
@@ -263,7 +248,7 @@ class _InputViewState extends State<_InputView> {
               ),
               const SizedBox(height: 20),
 
-              // --- Чекбокс согласия ---
+              //  Чекбокс согласия 
               CheckboxListTile(
                 title: const Text(
                   'Я согласен на обработку персональных данных',
@@ -281,7 +266,7 @@ class _InputViewState extends State<_InputView> {
               ),
               const SizedBox(height: 30),
 
-              // --- Кнопка расчёта ---
+              //  Кнопка расчёта 
               SizedBox(
                 width: double.infinity,
                 height: 56,
@@ -330,9 +315,7 @@ class _InputViewState extends State<_InputView> {
   }
 }
 
-// ============================================================
-//  ВИД: Результаты расчёта
-// ============================================================
+
 
 class _ResultView extends StatelessWidget {
   final CalculatorResultState state;
@@ -397,7 +380,7 @@ class _ResultView extends StatelessWidget {
 
             const Spacer(),
 
-            // Кнопка возврата меняет состояние кубита (не Navigator.pop)
+            // Кнопка возврата меняет состояние кубита
             SizedBox(
               width: double.infinity,
               height: 56,

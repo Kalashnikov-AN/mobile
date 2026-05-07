@@ -50,9 +50,8 @@ class _FirstScreenState extends State<FirstScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // AppBar с указанием ФИО (замените на своё)
       appBar: AppBar(
-        title: const Text('Ваше ФИО'), // ←←← Здесь укажите своё полное имя (Фамилия И. О.)
+        title: const Text('Калашников А.Н.'),
         centerTitle: true,
         backgroundColor: Colors.blueAccent,
         foregroundColor: Colors.white,
@@ -162,7 +161,7 @@ class _FirstScreenState extends State<FirstScreen> {
                     if (_formKey.currentState!.validate()) {
                       // Дополнительная проверка чекбокса
                       if (agreeToProcessing) {
-                        // Получаем значения (теория: обращаемся к .text контроллера)
+                        // Получаем значения
                         final double capital = double.parse(capitalController.text);
                         final double term = double.parse(termController.text);
                         final double rate = double.parse(rateController.text);
